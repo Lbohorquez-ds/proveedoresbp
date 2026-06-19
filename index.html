@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Proveedores</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">BP Sanitarios</p>
+      <h1>Control de Proveedores</h1>
+      <p>Registrá compras, pagos y saldos por proveedor.</p>
+    </div>
+    <button id="btnNuevoProveedor" class="btn rojo">+ Agregar proveedor</button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Índice</h2>
+      <div id="resumenGeneral" class="resumen-general"></div>
+
+      <h3>Última semana comprada</h3>
+      <div id="resumenSemanal" class="resumen-semanal"></div>
+
+      <h3>Proveedores</h3>
+      <div id="listaProveedores" class="lista-proveedores"></div>
+    </aside>
+
+    <section class="contenido">
+      <div id="panelInicio" class="card bienvenida">
+        <h2>Seleccioná un proveedor</h2>
+        <p>Desde el índice podés abrir la ficha, cargar compras, registrar pagos y ver el saldo.</p>
+      </div>
+
+      <section id="fichaProveedor" class="card oculto">
+        <div class="ficha-header">
+          <div>
+            <p class="eyebrow">Ficha del proveedor</p>
+            <h2 id="tituloProveedor"></h2>
+          </div>
+          <button id="btnEliminarProveedor" class="btn gris">Eliminar proveedor</button>
+        </div>
+
+        <div class="datos-grid">
+          <div><strong>Rubro:</strong> <span id="datoRubro"></span></div>
+          <div><strong>Teléfono:</strong> <span id="datoTelefono"></span></div>
+          <div><strong>Contacto:</strong> <span id="datoContacto"></span></div>
+          <div><strong>Saldo:</strong> <span id="datoSaldo" class="saldo-pill"></span></div>
+        </div>
+
+        <div class="acciones">
+          <button id="btnNuevaCompra" class="btn rojo">+ Cargar compra</button>
+          <button id="btnNuevoPago" class="btn negro">+ Cargar pago</button>
+        </div>
+
+        <h3>Compras realizadas</h3>
+        <div class="tabla-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Detalle</th>
+                <th>Monto</th>
+                <th>Medio</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tablaCompras"></tbody>
+          </table>
+        </div>
+
+        <h3>Pagos realizados</h3>
+        <div class="tabla-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Monto</th>
+                <th>Forma de pago</th>
+                <th>Observación</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tablaPagos"></tbody>
+          </table>
+        </div>
+
+        <div class="totales">
+          <div>Total comprado <strong id="totalComprado"></strong></div>
+          <div>Total pagado <strong id="totalPagado"></strong></div>
+          <div>Saldo pendiente <strong id="saldoPendiente"></strong></div>
+        </div>
+
+        <label class="notas-label">Notas</label>
+        <textarea id="notasProveedor" placeholder="Ej: entrega los viernes, pide transferencia, revisar precios..."></textarea>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="modalProveedor">
+    <form id="formProveedor" method="dialog" class="modal">
+      <h2>Agregar proveedor</h2>
+      <input id="proveedorNombre" placeholder="Nombre del proveedor" required />
+      <input id="proveedorRubro" placeholder="Rubro / producto" />
+      <input id="proveedorTelefono" placeholder="Teléfono" />
+      <input id="proveedorContacto" placeholder="Contacto" />
+      <div class="modal-actions">
+        <button type="button" class="btn gris" id="cancelarProveedor">Cancelar</button>
+        <button class="btn rojo">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modalCompra">
+    <form id="formCompra" method="dialog" class="modal">
+      <h2>Cargar compra</h2>
+      <input id="compraFecha" type="date" required />
+      <input id="compraDetalle" placeholder="Detalle de la compra" />
+      <input id="compraMonto" type="number" min="0" step="0.01" placeholder="Monto comprado" required />
+      <select id="compraMedio">
+        <option>Efectivo</option>
+        <option>Transferencia</option>
+      </select>
+      <div class="modal-actions">
+        <button type="button" class="btn gris" id="cancelarCompra">Cancelar</button>
+        <button class="btn rojo">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modalPago">
+    <form id="formPago" method="dialog" class="modal">
+      <h2>Cargar pago</h2>
+      <input id="pagoFecha" type="date" required />
+      <input id="pagoMonto" type="number" min="0" step="0.01" placeholder="Monto pagado" required />
+      <select id="pagoForma">
+        <option>Efectivo</option>
+        <option>Transferencia</option>
+      </select>
+      <input id="pagoObs" placeholder="Observación" />
+      <div class="modal-actions">
+        <button type="button" class="btn gris" id="cancelarPago">Cancelar</button>
+        <button class="btn rojo">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
